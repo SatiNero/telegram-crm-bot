@@ -1,0 +1,1014 @@
+{
+  "name": "Telegram bot with client and order",
+  "nodes": [
+    {
+      "parameters": {
+        "updates": [
+          "message"
+        ],
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegramTrigger",
+      "typeVersion": 1.5,
+      "position": [
+        -784,
+        768
+      ],
+      "id": "8e70ddaf-a1a3-42fd-978d-f7f2be67bdec",
+      "name": "Telegram Trigger",
+      "webhookId": "cc856a7f-9046-4e87-a0f4-2c7822045a6a",
+      "credentials": {
+        "telegramApi": {
+          "id": "5PvaYjK5w3Vojvfm",
+          "name": "Telegram account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('Telegram Trigger').item.json.message.chat.id }}",
+        "text": "=Client {{ $json.user_name }} with car {{ $json.car }} added.",
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        336,
+        576
+      ],
+      "id": "a51cfe62-6551-49f2-bfc2-543f6ba2d341",
+      "name": "Send a text message",
+      "webhookId": "0778adb0-cde8-4a10-8eaa-425d01917d20",
+      "credentials": {
+        "telegramApi": {
+          "id": "5PvaYjK5w3Vojvfm",
+          "name": "Telegram account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('Telegram Trigger').item.json.message.chat.id }}",
+        "text": "=Please send data in the format: Name, Car (for example: Ivan, Audi)",
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        112,
+        768
+      ],
+      "id": "1b715d8a-a0a2-413b-b8e5-1cf8401da1f6",
+      "name": "incorrect data entry",
+      "webhookId": "8876ea76-8d8d-4e58-b7ca-7f0fa14057a5",
+      "credentials": {
+        "telegramApi": {
+          "id": "5PvaYjK5w3Vojvfm",
+          "name": "Telegram account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "let resultText = \"📋 *Список клиентов:*\\n\\n\";\nconst clients = $input.all();\n\nfor (const client of clients) {\n    resultText += `🚗 ${client.json.name} — ${client.json.car}\\n`;\n}\n\nreturn [{ json: { message: resultText } }];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        112,
+        0
+      ],
+      "id": "ff92ca53-3a53-45bf-83b5-16f4b16e5b03",
+      "name": "Code in JavaScript"
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('Telegram Trigger').item.json.message.chat.id }}",
+        "text": "={{ $json.message }}",
+        "additionalFields": {
+          "appendAttribution": false,
+          "parse_mode": "Markdown"
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        336,
+        0
+      ],
+      "id": "0cde0f25-6a29-4bc8-945c-5fc7d81525d8",
+      "name": "Send a text message1",
+      "webhookId": "0f6e1e03-45d6-4463-8de8-5028118d5319",
+      "credentials": {
+        "telegramApi": {
+          "id": "5PvaYjK5w3Vojvfm",
+          "name": "Telegram account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 4
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $('Telegram Trigger').item.json.message.text }}",
+                    "rightValue": "/client list",
+                    "operator": {
+                      "type": "string",
+                      "operation": "startsWith"
+                    },
+                    "id": "1a684680-7173-4200-833f-487317c5ec0d"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "list"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 4
+                },
+                "conditions": [
+                  {
+                    "id": "7545b7bd-4974-47a5-8c3f-2858c6aab4be",
+                    "leftValue": "={{ $('Telegram Trigger').item.json.message.text }}",
+                    "rightValue": "/client delete",
+                    "operator": {
+                      "type": "string",
+                      "operation": "startsWith"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "delete"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 4
+                },
+                "conditions": [
+                  {
+                    "id": "ded7cfb9-4fd8-457f-8993-a335a213f8ac",
+                    "leftValue": "={{ $json.message.text }}",
+                    "rightValue": "/client update",
+                    "operator": {
+                      "type": "string",
+                      "operation": "startsWith"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "update"
+            }
+          ]
+        },
+        "options": {
+          "fallbackOutput": "extra"
+        }
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.5,
+      "position": [
+        -336,
+        256
+      ],
+      "id": "d023d7bf-182a-43ba-adc4-e2376832f74e",
+      "name": "Switch"
+    },
+    {
+      "parameters": {
+        "method": "DELETE",
+        "url": "= http://fastapi:8000/clients/ {{ $('Telegram Trigger').item.json.message.text.split(' ')[1]}}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        -112,
+        192
+      ],
+      "id": "e2202bf3-b430-4d1b-8918-0fdbbc3cd47c",
+      "name": "HTTP Request2",
+      "notesInFlow": true,
+      "notes": "Удаление данных клиентов"
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('Telegram Trigger').item.json.message.chat.id }}",
+        "text": "=Client {{ $json.client_id }} deleted",
+        "additionalFields": {
+          "appendAttribution": false,
+          "parse_mode": "Markdown"
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        112,
+        192
+      ],
+      "id": "31fd25a9-7c7f-40f0-9946-1a2fae99f34d",
+      "name": "Send a text message2",
+      "webhookId": "5b9f2da8-a8dc-454c-87ab-46592daa5678",
+      "credentials": {
+        "telegramApi": {
+          "id": "5PvaYjK5w3Vojvfm",
+          "name": "Telegram account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "url": " http://fastapi:8000/clients",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        -112,
+        0
+      ],
+      "id": "5264126b-b877-454f-b620-da0a9032a254",
+      "name": "HTTP Reguest",
+      "notesInFlow": true,
+      "notes": "Получение данных клиентов"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": " http://fastapi:8000/register",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"name\": \"{{ $json.message.text.replace('/client ', '').split(',')[0].trim() }}\",\n  \"car\": \"{{ ($json.message.text.split(',')[1] || '').trim() }}\"\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        112,
+        576
+      ],
+      "id": "ac698527-c551-4c6f-b2d2-40a1a40269d3",
+      "name": "HTTP Request3",
+      "notesInFlow": true,
+      "notes": "Регистрация клиентов"
+    },
+    {
+      "parameters": {
+        "method": "PUT",
+        "url": "= http://fastapi:8000/clients/{{ $('Telegram Trigger').item.json.message.text.split(' ')[1].replace(',', '')}}",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"car\": \"{{ $json.message.text.split(' ')[2] }}\"\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        -112,
+        384
+      ],
+      "id": "f30e9289-cb2e-46ae-ae8f-a95aed893b0b",
+      "name": "HTTP Request",
+      "notesInFlow": true,
+      "notes": "Обновление данных клиентов"
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('Telegram Trigger').item.json.message.chat.id }}",
+        "text": "=The client's machine was updated to {{ $json.new_car }}",
+        "additionalFields": {
+          "appendAttribution": false,
+          "parse_mode": "Markdown"
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        112,
+        384
+      ],
+      "id": "dd66dafa-cdf0-420e-bb53-b1a3ce311bc9",
+      "name": "Send a text message3",
+      "webhookId": "d6bf16ea-df55-46a4-ac12-60ee13e4279c",
+      "credentials": {
+        "telegramApi": {
+          "id": "5PvaYjK5w3Vojvfm",
+          "name": "Telegram account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "dda1bf59-2042-454e-88d6-09bcb8a5463f",
+              "leftValue": "={{ $json.message.text }}",
+              "rightValue": ",",
+              "operator": {
+                "type": "string",
+                "operation": "contains"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        -112,
+        672
+      ],
+      "id": "144de5e5-1947-40f8-978a-31a43d2d514f",
+      "name": "Добавлять ли нового клиента?"
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 4
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.message.text }}",
+                    "rightValue": "/client",
+                    "operator": {
+                      "type": "string",
+                      "operation": "startsWith"
+                    },
+                    "id": "0f5b7bdb-b1db-4709-998a-a64c317b4ab2"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "clients"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 4
+                },
+                "conditions": [
+                  {
+                    "id": "8f2b18c7-f25a-439c-b111-eec2db39b518",
+                    "leftValue": "={{ $json.message.text }}",
+                    "rightValue": "/order",
+                    "operator": {
+                      "type": "string",
+                      "operation": "startsWith"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "orders"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.5,
+      "position": [
+        -560,
+        768
+      ],
+      "id": "da86afbc-7cd9-416d-af7d-b6b7881dcdaa",
+      "name": "Switch1"
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 4
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $('Telegram Trigger').item.json.message.text }}",
+                    "rightValue": "/order list",
+                    "operator": {
+                      "type": "string",
+                      "operation": "startsWith"
+                    },
+                    "id": "1a684680-7173-4200-833f-487317c5ec0d"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "list"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 4
+                },
+                "conditions": [
+                  {
+                    "id": "7545b7bd-4974-47a5-8c3f-2858c6aab4be",
+                    "leftValue": "={{ $('Telegram Trigger').item.json.message.text }}",
+                    "rightValue": "/order delete",
+                    "operator": {
+                      "type": "string",
+                      "operation": "startsWith"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "delete"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 4
+                },
+                "conditions": [
+                  {
+                    "id": "ded7cfb9-4fd8-457f-8993-a335a213f8ac",
+                    "leftValue": "={{ $json.message.text }}",
+                    "rightValue": "/order update",
+                    "operator": {
+                      "type": "string",
+                      "operation": "startsWith"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "update"
+            }
+          ]
+        },
+        "options": {
+          "fallbackOutput": "extra"
+        }
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.5,
+      "position": [
+        -336,
+        1216
+      ],
+      "id": "bade9cd7-a4c1-4a79-ad23-9175b840b20a",
+      "name": "Switch2"
+    },
+    {
+      "parameters": {
+        "url": " http://fastapi:8000/orders",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        -112,
+        960
+      ],
+      "id": "6388af07-7a30-44e7-8f09-747d05bcb3b4",
+      "name": "HTTP Reguest1",
+      "notesInFlow": true,
+      "notes": "Получение данных о заказах"
+    },
+    {
+      "parameters": {
+        "jsCode": "let resultText = \"📋 *Список заказов:*\\n\\n\";\nconst orders = $input.all();\n\nfor (const order of orders) {\n    resultText += ` ${order.json.product_name} — ${order.json.price} - ${order.json.client_name}\\n`;\n}\n\nreturn [{ json: { message: resultText } }];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        112,
+        960
+      ],
+      "id": "e391bfa0-0396-4de7-8eb6-55f5ebfed8fb",
+      "name": "Code in JavaScript1"
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('Telegram Trigger').item.json.message.chat.id }}",
+        "text": "={{ $json.message }}",
+        "additionalFields": {
+          "appendAttribution": false,
+          "parse_mode": "Markdown"
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        336,
+        960
+      ],
+      "id": "755c0237-9848-4e4f-9eb1-d91eeaedd06f",
+      "name": "Send a text message4",
+      "webhookId": "9ffa57cc-4eb2-4600-bc7b-922ae888b42f",
+      "credentials": {
+        "telegramApi": {
+          "id": "5PvaYjK5w3Vojvfm",
+          "name": "Telegram account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "DELETE",
+        "url": "= http://fastapi:8000/orders/{{ $('Telegram Trigger').item.json.message.text.split(' ')[2] }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        -112,
+        1152
+      ],
+      "id": "1261d6e9-c713-41e0-a4dd-b86b9f9ff12b",
+      "name": "HTTP Reguest2",
+      "notesInFlow": true,
+      "notes": "Удаление заказа"
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('Telegram Trigger').item.json.message.chat.id }}",
+        "text": "=Order {{ $json.order_id }} deleted",
+        "additionalFields": {
+          "appendAttribution": false,
+          "parse_mode": "Markdown"
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        112,
+        1152
+      ],
+      "id": "71ee414a-38f1-4c8c-ad2b-220957cf4c0a",
+      "name": "Send a text message5",
+      "webhookId": "74f24c17-e833-47b2-8b70-f5efdfc0238d",
+      "credentials": {
+        "telegramApi": {
+          "id": "5PvaYjK5w3Vojvfm",
+          "name": "Telegram account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "PUT",
+        "url": "= http://fastapi:8000/orders/{{ $('Telegram Trigger').item.json.message.text.split(' ')[2] }}",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"product_name\": \"{{ $('Telegram Trigger').item.json.message.text.split(' ').slice(4).join(' ') }}\",\n  \"price\": {{ $('Telegram Trigger').item.json.message.text.split(' ')[3] }}\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        -112,
+        1344
+      ],
+      "id": "8963b71a-2d57-4dbd-801e-2cd30762d326",
+      "name": "HTTP Reguest3",
+      "notesInFlow": true,
+      "notes": "Обновление заказа"
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('Telegram Trigger').item.json.message.chat.id }}",
+        "text": "=Order {{ $json.order_id }} update",
+        "additionalFields": {
+          "appendAttribution": false,
+          "parse_mode": "Markdown"
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        112,
+        1344
+      ],
+      "id": "0697c3d2-b3e4-490b-bd39-7cb857e735f5",
+      "name": "Send a text message6",
+      "webhookId": "26e19b41-33fd-42ae-b1e4-c75d3a7964ed",
+      "credentials": {
+        "telegramApi": {
+          "id": "5PvaYjK5w3Vojvfm",
+          "name": "Telegram account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('Telegram Trigger').item.json.message.chat.id }}",
+        "text": "=Order {{ $json.product_name }} with price {{ $json.price }} added.",
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        336,
+        1536
+      ],
+      "id": "d6a46737-7598-4030-b882-f72f2be9efda",
+      "name": "Send a text message7",
+      "webhookId": "52fc680a-857b-42eb-9c8e-0dcce433795d",
+      "credentials": {
+        "telegramApi": {
+          "id": "5PvaYjK5w3Vojvfm",
+          "name": "Telegram account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('Telegram Trigger').item.json.message.chat.id }}",
+        "text": "=Please send data in the format: product name, price (for example: OIL, 200)",
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        112,
+        1728
+      ],
+      "id": "5b806ff1-02f7-4929-8b63-ce1d1265469f",
+      "name": "incorrect data entry1",
+      "webhookId": "68faa543-96d8-4e96-abd4-aacb89657549",
+      "credentials": {
+        "telegramApi": {
+          "id": "5PvaYjK5w3Vojvfm",
+          "name": "Telegram account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": " http://fastapi:8000/orders",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n\n  \"client_id\": \"{{ $json.message.text.replace('/order ', '').split(',')[0].trim() }}\",\n  \"product_name\": \"{{ ($json.message.text.split(',')[1] || '').trim() }}\",\n  \"price\": \"{{ ($json.message.text.split(',')[2] || '').trim() }}\"\n\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        112,
+        1536
+      ],
+      "id": "78679409-533c-4bd3-bb00-b9ddbc1737b9",
+      "name": "HTTP Request4",
+      "notesInFlow": true,
+      "notes": "Регистрация клиентов"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "dda1bf59-2042-454e-88d6-09bcb8a5463f",
+              "leftValue": "={{ $json.message.text }}",
+              "rightValue": ",",
+              "operator": {
+                "type": "string",
+                "operation": "contains"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        -112,
+        1632
+      ],
+      "id": "717e9290-aaee-459f-bcb8-eb5572ae27c6",
+      "name": "Добавлять ли новый заказ?"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Telegram Trigger": {
+      "main": [
+        [
+          {
+            "node": "Switch1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript": {
+      "main": [
+        [
+          {
+            "node": "Send a text message1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch": {
+      "main": [
+        [
+          {
+            "node": "HTTP Reguest",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "HTTP Request2",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Добавлять ли нового клиента?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request2": {
+      "main": [
+        [
+          {
+            "node": "Send a text message2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Reguest": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request3": {
+      "main": [
+        [
+          {
+            "node": "Send a text message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request": {
+      "main": [
+        [
+          {
+            "node": "Send a text message3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Добавлять ли нового клиента?": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request3",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "incorrect data entry",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch1": {
+      "main": [
+        [
+          {
+            "node": "Switch",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Switch2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch2": {
+      "main": [
+        [
+          {
+            "node": "HTTP Reguest1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "HTTP Reguest2",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "HTTP Reguest3",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Добавлять ли новый заказ?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript1": {
+      "main": [
+        [
+          {
+            "node": "Send a text message4",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Reguest1": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Reguest2": {
+      "main": [
+        [
+          {
+            "node": "Send a text message5",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Reguest3": {
+      "main": [
+        [
+          {
+            "node": "Send a text message6",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request4": {
+      "main": [
+        [
+          {
+            "node": "Send a text message7",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Добавлять ли новый заказ?": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request4",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "incorrect data entry1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "36dcb99a-8066-45ea-b70a-ec42ba702c87",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "def26c167db7095f258863c232a50d5494865e906b67f7e08135ca1d3b42e811"
+  },
+  "nodeGroups": [],
+  "id": "1ONLBXgZpDlI7fe1",
+  "tags": []
+}
