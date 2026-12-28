@@ -12,7 +12,7 @@
       "typeVersion": 1.5,
       "position": [
         -784,
-        768
+        384
       ],
       "id": "8e70ddaf-a1a3-42fd-978d-f7f2be67bdec",
       "name": "Telegram Trigger",
@@ -36,7 +36,7 @@
       "typeVersion": 1.2,
       "position": [
         336,
-        576
+        1008
       ],
       "id": "a51cfe62-6551-49f2-bfc2-543f6ba2d341",
       "name": "Send a text message",
@@ -60,7 +60,7 @@
       "typeVersion": 1.2,
       "position": [
         112,
-        768
+        1008
       ],
       "id": "1b715d8a-a0a2-413b-b8e5-1cf8401da1f6",
       "name": "incorrect data entry",
@@ -196,7 +196,7 @@
       "typeVersion": 3.5,
       "position": [
         -336,
-        256
+        112
       ],
       "id": "d023d7bf-182a-43ba-adc4-e2376832f74e",
       "name": "Switch"
@@ -210,12 +210,13 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.5,
       "position": [
-        -112,
-        192
+        112,
+        240
       ],
       "id": "e2202bf3-b430-4d1b-8918-0fdbbc3cd47c",
       "name": "HTTP Request2",
       "notesInFlow": true,
+      "onError": "continueErrorOutput",
       "notes": "Удаление данных клиентов"
     },
     {
@@ -230,7 +231,7 @@
       "type": "n8n-nodes-base.telegram",
       "typeVersion": 1.2,
       "position": [
-        112,
+        336,
         192
       ],
       "id": "31fd25a9-7c7f-40f0-9946-1a2fae99f34d",
@@ -272,11 +273,12 @@
       "typeVersion": 4.5,
       "position": [
         112,
-        576
+        720
       ],
       "id": "ac698527-c551-4c6f-b2d2-40a1a40269d3",
       "name": "HTTP Request3",
       "notesInFlow": true,
+      "onError": "continueErrorOutput",
       "notes": "Регистрация клиентов"
     },
     {
@@ -291,12 +293,13 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.5,
       "position": [
-        -112,
-        384
+        112,
+        528
       ],
       "id": "f30e9289-cb2e-46ae-ae8f-a95aed893b0b",
       "name": "HTTP Request",
       "notesInFlow": true,
+      "onError": "continueErrorOutput",
       "notes": "Обновление данных клиентов"
     },
     {
@@ -311,8 +314,8 @@
       "type": "n8n-nodes-base.telegram",
       "typeVersion": 1.2,
       "position": [
-        112,
-        384
+        336,
+        720
       ],
       "id": "dd66dafa-cdf0-420e-bb53-b1a3ce311bc9",
       "name": "Send a text message3",
@@ -352,7 +355,7 @@
       "typeVersion": 2.4,
       "position": [
         -112,
-        672
+        720
       ],
       "id": "144de5e5-1947-40f8-978a-31a43d2d514f",
       "name": "Добавлять ли нового клиента?"
@@ -417,7 +420,7 @@
       "typeVersion": 3.5,
       "position": [
         -560,
-        768
+        384
       ],
       "id": "da86afbc-7cd9-416d-af7d-b6b7881dcdaa",
       "name": "Switch1"
@@ -508,7 +511,7 @@
       "typeVersion": 3.5,
       "position": [
         -336,
-        1216
+        1264
       ],
       "id": "bade9cd7-a4c1-4a79-ad23-9175b840b20a",
       "name": "Switch2"
@@ -522,7 +525,7 @@
       "typeVersion": 4.5,
       "position": [
         -112,
-        960
+        1200
       ],
       "id": "6388af07-7a30-44e7-8f09-747d05bcb3b4",
       "name": "HTTP Reguest1",
@@ -537,7 +540,7 @@
       "typeVersion": 2,
       "position": [
         112,
-        960
+        1200
       ],
       "id": "e391bfa0-0396-4de7-8eb6-55f5ebfed8fb",
       "name": "Code in JavaScript1"
@@ -555,7 +558,7 @@
       "typeVersion": 1.2,
       "position": [
         336,
-        960
+        1200
       ],
       "id": "755c0237-9848-4e4f-9eb1-d91eeaedd06f",
       "name": "Send a text message4",
@@ -576,12 +579,13 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.5,
       "position": [
-        -112,
-        1152
+        112,
+        1392
       ],
       "id": "1261d6e9-c713-41e0-a4dd-b86b9f9ff12b",
       "name": "HTTP Reguest2",
       "notesInFlow": true,
+      "onError": "continueErrorOutput",
       "notes": "Удаление заказа"
     },
     {
@@ -596,8 +600,8 @@
       "type": "n8n-nodes-base.telegram",
       "typeVersion": 1.2,
       "position": [
-        112,
-        1152
+        336,
+        1440
       ],
       "id": "71ee414a-38f1-4c8c-ad2b-220957cf4c0a",
       "name": "Send a text message5",
@@ -621,12 +625,13 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.5,
       "position": [
-        -112,
-        1344
+        112,
+        1584
       ],
       "id": "8963b71a-2d57-4dbd-801e-2cd30762d326",
       "name": "HTTP Reguest3",
       "notesInFlow": true,
+      "onError": "continueErrorOutput",
       "notes": "Обновление заказа"
     },
     {
@@ -641,8 +646,8 @@
       "type": "n8n-nodes-base.telegram",
       "typeVersion": 1.2,
       "position": [
-        112,
-        1344
+        336,
+        1632
       ],
       "id": "0697c3d2-b3e4-490b-bd39-7cb857e735f5",
       "name": "Send a text message6",
@@ -666,7 +671,7 @@
       "typeVersion": 1.2,
       "position": [
         336,
-        1536
+        1824
       ],
       "id": "d6a46737-7598-4030-b882-f72f2be9efda",
       "name": "Send a text message7",
@@ -690,7 +695,7 @@
       "typeVersion": 1.2,
       "position": [
         112,
-        1728
+        1968
       ],
       "id": "5b806ff1-02f7-4929-8b63-ce1d1265469f",
       "name": "incorrect data entry1",
@@ -715,11 +720,12 @@
       "typeVersion": 4.5,
       "position": [
         112,
-        1536
+        1776
       ],
       "id": "78679409-533c-4bd3-bb00-b9ddbc1737b9",
       "name": "HTTP Request4",
       "notesInFlow": true,
+      "onError": "continueErrorOutput",
       "notes": "Регистрация клиентов"
     },
     {
@@ -750,10 +756,34 @@
       "typeVersion": 2.4,
       "position": [
         -112,
-        1632
+        1872
       ],
       "id": "717e9290-aaee-459f-bcb8-eb5572ae27c6",
       "name": "Добавлять ли новый заказ?"
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('Telegram Trigger').item.json.message.chat.id }}",
+        "text": "=  ⚠️ Ошибка: {{ $json.details.description || $json.details.detail || $json.details.message }}",
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        336,
+        528
+      ],
+      "id": "f77571a8-396c-4bde-becc-6eeb8c64c32a",
+      "name": "Send a text message8",
+      "webhookId": "f4fbe8ba-899c-43f6-866a-e065b9455f21",
+      "credentials": {
+        "telegramApi": {
+          "id": "5PvaYjK5w3Vojvfm",
+          "name": "Telegram account 2"
+        }
+      }
     }
   ],
   "pinData": {},
@@ -820,6 +850,13 @@
             "type": "main",
             "index": 0
           }
+        ],
+        [
+          {
+            "node": "Send a text message8",
+            "type": "main",
+            "index": 0
+          }
         ]
       ]
     },
@@ -842,6 +879,13 @@
             "type": "main",
             "index": 0
           }
+        ],
+        [
+          {
+            "node": "Send a text message8",
+            "type": "main",
+            "index": 0
+          }
         ]
       ]
     },
@@ -850,6 +894,13 @@
         [
           {
             "node": "Send a text message3",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send a text message8",
             "type": "main",
             "index": 0
           }
@@ -954,6 +1005,13 @@
             "type": "main",
             "index": 0
           }
+        ],
+        [
+          {
+            "node": "Send a text message8",
+            "type": "main",
+            "index": 0
+          }
         ]
       ]
     },
@@ -965,6 +1023,13 @@
             "type": "main",
             "index": 0
           }
+        ],
+        [
+          {
+            "node": "Send a text message8",
+            "type": "main",
+            "index": 0
+          }
         ]
       ]
     },
@@ -973,6 +1038,13 @@
         [
           {
             "node": "Send a text message7",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send a text message8",
             "type": "main",
             "index": 0
           }
@@ -1003,7 +1075,7 @@
     "executionOrder": "v1",
     "binaryMode": "separate"
   },
-  "versionId": "36dcb99a-8066-45ea-b70a-ec42ba702c87",
+  "versionId": "bf2fbeb0-8204-421c-81ee-d6666d3ba497",
   "meta": {
     "templateCredsSetupCompleted": true,
     "instanceId": "def26c167db7095f258863c232a50d5494865e906b67f7e08135ca1d3b42e811"
